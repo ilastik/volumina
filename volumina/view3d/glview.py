@@ -85,6 +85,16 @@ if volumina.config.CONFIG.show_3d_widget:
             """
             return name in self._meshes
 
+        def set_mesh_color(self, name, color):
+            """
+            Change the color of a cached mesh.
+
+            :param str name: the object's name
+            :param Tuple[float, float, float, float] color: rgba in [0, 1]
+            """
+            if name in self._meshes:
+                self._meshes[name].setColor(color)
+
         def invalidate_cache(self, name):
             """
             Remove the mesh by the given name from the cache to force an update.
@@ -226,6 +236,9 @@ else:
             return False
 
         def invalidate_cache(self, name):
+            pass
+
+        def set_mesh_color(self, name, color):
             pass
 
         @property

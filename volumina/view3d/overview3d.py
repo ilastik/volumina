@@ -170,6 +170,15 @@ class Overview3D(QWidget):
         """
         self._progress.setVisible(busy)
 
+    def set_object_color(self, name, color):
+        """
+        Change the color of a cached object in the 3d view.
+
+        :param str name: the object's name
+        :param Tuple[float, float, float, float] color: rgba in [0, 1]
+        """
+        self._view.set_mesh_color(name, color)
+
     @Slot(int, name="on_show_3D_view_stateChanged")
     def _on_toggle_3d_view(self, state):
         """

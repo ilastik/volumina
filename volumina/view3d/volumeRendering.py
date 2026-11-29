@@ -69,6 +69,7 @@ class RenderingManager(object):
         self._cmap = {}
         self._mesh_thread = None
         self._dirty = False
+        self._mapping = {}
 
         def _handle_scene_init():
             self.setup(self._overview_scene.dataShape)
@@ -122,6 +123,10 @@ class RenderingManager(object):
 
     def setColor(self, label, color):
         self._cmap[label] = color
+        # recolor the mesh if it already exists, new meshes get the color in _on_mesh_generated
+        name = self._mapping.get(label)
+        if name is not None:
+            self._overview_scene.set_object_color(name, color + (1,))
 
     @property
     def volume(self):
