@@ -85,7 +85,7 @@ if volumina.config.CONFIG.show_3d_widget:
             """
             return name in self._meshes
 
-        def set_mesh_color(self, name, color):
+        def set_mesh_color(self, name: str, color: tuple) -> None:
             """
             Change the color of a cached mesh.
 
