@@ -121,7 +121,7 @@ class RenderingManager(object):
             mesh.setShader("headlight")
             self._overview_scene.add_object(label, mesh)
 
-    def setColor(self, label: int, color: tuple) -> None:
+    def setColor(self, label: int, color: tuple[float, float, float]) -> None:
         self._cmap[label] = color
         # recolor the mesh if it already exists, new meshes get the color in _on_mesh_generated
         name = self._mapping.get(label)
