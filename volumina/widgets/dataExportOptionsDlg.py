@@ -22,7 +22,7 @@
 import os
 from collections import OrderedDict
 from functools import partial
-from typing import Optional
+from typing import Callable, Optional
 
 import numpy
 
@@ -128,6 +128,8 @@ class DataExportOptionsDlg(QDialog):
 
         self._okay_conditions = {}
 
+        self.__cleanup_fns: list[Callable[[], None]] = []
+
         # Connect the 'transaction slot'.
         # All slot changes will occur immediately
         opDataExport.TransactionSlot.setValue(True)
@@ -148,6 +150,10 @@ class DataExportOptionsDlg(QDialog):
             self.exportFileOptionsWidget.stackedWidget.currentWidget().updateFromSlots()
 
         self.resetButton.clicked.connect(resetButtonClicked)
+
+    def cleanUp(self):
+        for fn in self.__cleanup_fns:
+            fn()
 
     def eventFilter(self, watched, event):
         # Ignore 'enter' keypress events, since the user may just be entering settings.
@@ -386,7 +392,7 @@ class DataExportOptionsDlg(QDialog):
                 _updateOutputRangeForNewDtype(output_dtype)
 
         # Update the output range widget whenever the output dtype changes.
-        opDataExport.ImageToExport.notifyMetaChanged(_handleOutputDtypeChange)
+        self.__cleanup_fns.append(opDataExport.ImageToExport.notifyMetaChanged(_handleOutputDtypeChange))
 
     # **************************************************************************
     # Axis order
