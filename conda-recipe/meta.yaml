@@ -14,7 +14,7 @@ requirements:
     - setuptools >=40.0
     - setuptools_scm
   run:
-    - python >=3.11
+    - python >=3.11,<3.14
     - cachetools
     - future
     - h5py
