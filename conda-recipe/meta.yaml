@@ -9,12 +9,12 @@ source:
 
 requirements:
   host:
-    - python >=3.10
+    - python >=3.11
     - pip
     - setuptools >=40.0
     - setuptools_scm
   run:
-    - python >=3.10
+    - python >=3.11,<3.14
     - cachetools
     - future
     - h5py
