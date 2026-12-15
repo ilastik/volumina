@@ -14,10 +14,9 @@ jobs:
       - uses: conda-incubator/setup-miniconda@v4
         with:
           auto-update-conda: true
-          auto-activate-base: true
-          activate-environment: ""
+          activate-environment: base
           miniforge-version: latest
-          conda-solver: libmamba
+          conda-solver: rattler
           conda-remove-defaults: true
       - name: black check
         shell: bash -l {0}
